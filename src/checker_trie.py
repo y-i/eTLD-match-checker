@@ -79,8 +79,8 @@ class ETLDChecker(Checker):  # type: ignore
             )
 
         suffix_len = self.wildcard_suffix_list.search(words) + 1
-        if suffix_len == len(words):
-            return none_result
+        if suffix_len > 1 and suffix_len == len(words):
+            return DomainResult.for_public_suffix(domain)
         if suffix_len > 1 and suffix_len < len(words):
             return DomainResult(
                 is_valid=True,
@@ -94,7 +94,7 @@ class ETLDChecker(Checker):  # type: ignore
 
         suffix_len = self.normal_suffix_list.search(words)
         if suffix_len == len(words):
-            return none_result
+            return DomainResult.for_public_suffix(domain)
         if suffix_len > 0 and suffix_len < len(words):
             return DomainResult(
                 is_valid=True,

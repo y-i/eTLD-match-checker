@@ -23,9 +23,9 @@ class ETLDChecker(Checker):  # type: ignore
 
         subdomains: List[str] = []
         while len(words) > 0:
-            domain = '.'.join(reversed(words))
+            candidate = '.'.join(reversed(words))
             for suffix in self.exception_suffix_list:
-                if domain == suffix:
+                if candidate == suffix:
                     return DomainResult(
                         is_valid=True,
                         data=DomainData(
@@ -37,9 +37,11 @@ class ETLDChecker(Checker):  # type: ignore
                     )
 
             for suffix in self.wildcard_suffix_list:
-                if domain == suffix:
-                    if len(subdomains) < 2:
+                if candidate == suffix:
+                    if not subdomains:
                         return none_result
+                    if len(subdomains) == 1:
+                        return DomainResult.for_public_suffix(domain)
                     domain_words = list(chain(subdomains[-2:], reversed(words)))
                     return DomainResult(
                         is_valid=True,
@@ -52,9 +54,9 @@ class ETLDChecker(Checker):  # type: ignore
                     )
 
             for suffix in self.normal_suffix_list:
-                if domain == suffix:
+                if candidate == suffix:
                     if len(subdomains) < 1:
-                        return none_result
+                        return DomainResult.for_public_suffix(domain)
                     domain_words = list(chain(subdomains[-1:], reversed(words)))
                     return DomainResult(
                         is_valid=True,

@@ -47,3 +47,18 @@ def test_read_checker_path() -> None:
             'tld': 'com',
         },
     }
+
+
+def test_public_suffix() -> None:
+    response = client.get('/check/airline.aero')
+    assert response.status_code == 200
+    assert response.json() == {
+        'is_valid': False,
+        'data': None,
+        'public_suffix': 'airline.aero',
+    }
+
+
+def test_invalid_input_is_not_a_public_suffix() -> None:
+    response = client.get('/check/', params={'domain': '.com'})
+    assert response.json() == {'is_valid': False, 'data': None}
