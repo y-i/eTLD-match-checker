@@ -29,7 +29,7 @@ def read_root() -> HTMLResponse:
     return HTMLResponse(content=index_html)
 
 
-@app.get('/check/')
-@app.get('/check/{domain}')
+@app.get('/check/', response_model_exclude_defaults=True)
+@app.get('/check/{domain}', response_model_exclude_defaults=True)
 def read_check(domain: str) -> DomainResult:
     return checker.check(domain)

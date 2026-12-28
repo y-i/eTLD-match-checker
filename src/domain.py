@@ -14,3 +14,8 @@ class DomainData:
 class DomainResult:
     is_valid: bool
     data: Optional[DomainData]
+    public_suffix: Optional[str] = None
+
+    @classmethod
+    def for_public_suffix(cls, domain: str) -> 'DomainResult':
+        return cls(is_valid=False, data=None, public_suffix=domain.lower())
